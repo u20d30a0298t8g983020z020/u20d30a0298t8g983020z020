@@ -1,1 +1,62 @@
-print("nigga")
+--[[
+    Upload this to GitHub raw. AutoFarm/Rejoiner only queue:
+    loadstring(game:HttpGet(THIS_URL))()
+]]
+
+local URL = "https://raw.githubusercontent.com/u20d30a0298t8g983020z020/UIs/refs/heads/main/zalstore-farm-rejoin"
+local HUB = 10179538382
+local FARM_LOADER = "https://api.luarmor.net/files/v4/loaders/c29fbedf6ea8258d9c46a291f7b140fa.lua"
+
+repeat wait() until game:IsLoaded()
+
+local qt = queue_on_teleport
+    or queueonteleport
+    or (syn and syn.queue_on_teleport)
+    or (fluxus and fluxus.queue_on_teleport)
+    or (secure_load and secure_load.queue_on_teleport)
+    or KRNL_QUEUE_ON_TELEPORT
+
+if qt then
+    pcall(qt, string.format('loadstring(game:HttpGet("%s"))()', URL))
+end
+
+if game.PlaceId == HUB then
+    return
+end
+
+if game.PlaceId ~= 13643807539 and game.PlaceId ~= 14413475235 and game.PlaceId ~= 15124180230 then
+    return
+end
+
+getgenv().rejoined_and_farming = true
+
+local LP = game:GetService("Players").LocalPlayer
+if not LP then
+    LP = game:GetService("Players").PlayerAdded:Wait()
+end
+if not LP.Character then
+    LP.CharacterAdded:Wait()
+end
+
+task.wait(60)
+pcall(function()
+    getconnections(LP.PlayerGui.IntroUI.SurfaceGui.Frame.Play.MouseButton1Click)[1]:Fire()
+end)
+local PlayerGui = LP:FindFirstChild("PlayerGui")
+local deadline = tick() + 30
+while PlayerGui and PlayerGui:FindFirstChild("IntroUI") and tick() < deadline do
+    pcall(function()
+        getconnections(PlayerGui.IntroUI.SurfaceGui.Frame.Play.MouseButton1Click)[1]:Fire()
+    end)
+    task.wait(0.25)
+end
+task.wait(10)
+
+pcall(function()
+    if isfile("zalstore_key.txt") then
+        script_key = readfile("zalstore_key.txt")
+        getgenv().script_key = script_key
+    end
+end)
+
+loadstring(game:HttpGet(FARM_LOADER))()
