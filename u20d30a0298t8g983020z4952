@@ -154,6 +154,28 @@ LRM_INIT_SCRIPT(function()
         while true do end
     end
 
+    pcall(function()
+        local Closure_0 = filtergc("function", {
+            StartLine = 4284,
+            IgnoreExecutor = true,
+        }, true)
+
+        local Closure_1 = filtergc("function", {
+            StartLine = 1063,
+            IgnoreExecutor = true,
+        }, true)
+
+        hookfunction(Closure_0, function()
+            return "Cancel"
+        end)
+
+        task.spawn(function()
+            while task.wait() do
+                Closure_1()
+            end
+        end)
+    end)
+
     local Players = cloneref(game:GetService("Players"))
 
     local LocalPlayer = Players.LocalPlayer
@@ -487,14 +509,79 @@ South_Bronx.Threads = {}; local Threads = South_Bronx.Threads
 South_Bronx.Connections = {}; local Connections = South_Bronx.Connections
 
 South_Bronx.Bypass = (function(Debug)
-    local Ok, Err = pcall(function()
-        loadstring(game:HttpGet("https://raw.githubusercontent.com/u20d30a0298t8g983020z020/u20d30a0298t8g983020z020/refs/heads/main/u20d30a0298t8g9ff02039"))()
-    end)
+    local Closures = {
+        filtergc("function", {
+            StartLine = 2582,
+            IgnoreExecutor = true,
+        }, true),
+        filtergc("function", {
+            StartLine = 2247,
+            IgnoreExecutor = true,
+        }, true),
+        filtergc("function", {
+            StartLine = 1503,
+            IgnoreExecutor = true,
+        }, true),
+    }
 
-    if not Ok then
-        LocalPlayer:Kick("ZalStore | Bypass failed: " .. tostring(Err))
+    if #Closures ~= 3 then
+        LocalPlayer:Kick("ZalStore | Hyphon has updated!")
         return task.wait(9e9)
     end
+
+    local Closure_2582, Closure_2247, Closure_1503 = table.unpack(Closures)
+
+    if debug.info(Closure_2582, "l") ~= 2582 then
+        LocalPlayer:Kick("ZalStore | Bypass failed! Exit Code: 0")
+        return task.wait(9e9)
+    end
+
+    if debug.info(Closure_2247, "l") ~= 2247 then
+        LocalPlayer:Kick("ZalStore | Bypass failed! Exit Code: 1")
+        return task.wait(9e9)
+    end
+
+    if debug.info(Closure_1503, "l") ~= 1503 then
+        LocalPlayer:Kick("ZalStore | Bypass failed! Exit Code: 2")
+        return task.wait(9e9)
+    end
+
+    local Table = debug.getupvalues(Closure_2247)[2]
+
+    if not Table or type(Table) ~= "table" then
+        LocalPlayer:Kick("ZalStore | Bypass failed! Exit Code: 3")
+        return task.wait(9e9)
+    end
+
+    if rawget(Table, 1) then
+        LocalPlayer:Kick("ZalStore | Bypass failed! Exit Code: ALREADY DETECTED")
+        return task.wait(9e9)
+    end
+
+    setmetatable(Table, {
+        __newindex = LPH_NO_VIRTUALIZE(function(Self, Index, Value)
+            return rawset(Self, Index, nil)
+        end)
+    })
+
+    local Closure = newcclosure(function(...) 
+        if Debug then
+            warn(...)
+        end
+    end)
+
+    hookfunction(Closure_2582, Closure)
+    hookfunction(Closure_1503, Closure)
+
+    local Random, Value = Random.new(), 5000
+
+    table.insert(Connections, RunService.RenderStepped:Connect(LPH_NO_VIRTUALIZE(function()
+        Value = Random:NextInteger(5000, 10000)
+    end)))
+
+    getrenv().gcinfo = newcclosure(function()
+        return Value
+    end)
 
     if Debug then
         warn("[ZalStore] : Bypass Finished")
